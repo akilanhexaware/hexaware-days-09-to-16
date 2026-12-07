@@ -1,0 +1,13 @@
+=== Set 2: Fee and Discount Engine ===
+All Set-2 assertions passed.
+chain Early-bird 10% -> Sibling 5% -> Scholarship 15% : 100000.00 -> 72675.00
+procedural total: 181000.0
+refactored total: 181000.0 (identical behaviour)
+sorted by scholarship-discounted fee (key=bound method): [('Ravi', 35700.0), ('Asha', 42500.0), ('Meera', 51850.0)]
+labels via map(bound method): ['Asha (A): 50000.00', 'Ravi (B): 42000.00', 'Meera (A): 61000.00']
+constructor ref: Student(name='Zoe', fee=47000.0, grade='A')
+rebuilt: [Student(name='Dev', fee=38000.0, grade='C'), Student(name='Ira', fee=55000.0, grade='B')]
+dispatch['early'](10000) = 9000.0
+buggy lambdas: [20, 20, 20] (all see final i=2)
+fixed lambdas: [0, 10, 20]
+Explanation: loop lambdas capture the VARIABLE i, not its value; all three read i after the loop (i==2). Binding i as a default argument snapshots the per-iteration value.

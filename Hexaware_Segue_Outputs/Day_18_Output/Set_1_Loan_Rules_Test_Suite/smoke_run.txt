@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /opt/homebrew/opt/python@3.12/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/akilan/Downloads/Hexaware_Segue_Outputs/Day_18_Output/Set_1_Loan_Rules_Test_Suite
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 36 items / 25 deselected / 11 selected
+
+test_loan_eligibility.py::test_credit_band_parametrised[300-reject] PASSED [  9%]
+test_loan_eligibility.py::test_credit_band_parametrised[599-reject] PASSED [ 18%]
+test_loan_eligibility.py::test_credit_band_parametrised[600-review] PASSED [ 27%]
+test_loan_eligibility.py::test_credit_band_parametrised[650-review] PASSED [ 36%]
+test_loan_eligibility.py::test_credit_band_parametrised[699-review] PASSED [ 45%]
+test_loan_eligibility.py::test_credit_band_parametrised[700-strong] PASSED [ 54%]
+test_loan_eligibility.py::test_credit_band_parametrised[750-strong] PASSED [ 63%]
+test_loan_eligibility.py::test_credit_band_parametrised[900-strong] PASSED [ 72%]
+test_loan_eligibility.py::test_eligible_applicant_passes_all_rules PASSED [ 81%]
+test_loan_eligibility.py::test_income_at_minimum_accepted PASSED         [ 90%]
+test_loan_eligibility.py::test_multiple_failures_all_reported PASSED     [100%]
+
+====================== 11 passed, 25 deselected in 0.01s =======================

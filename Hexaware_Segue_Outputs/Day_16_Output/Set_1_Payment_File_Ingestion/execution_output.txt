@@ -1,0 +1,12 @@
+rows accepted: 182, rejected: 18
+failures per error type: {'InvalidAmountError': 14, 'ValidationError': 4}
+total amount per mode: {'UPI': 1209966.52, 'NEFT': 1292096.55, 'CARD': 1277403.44, 'RTGS': 955825.09}
+
+--- Anti-pattern fixes ---
+BEFORE (bad):  try:
+                 risky()
+             except:  # bare except - catches KeyboardInterrupt/SystemExit too
+                 pass   # swallows the error silently
+AFTER (fixed): specific except blocks + logging + re-raise when needed.
+FIXED: caught ValueError and logged it: could not convert string to float: 'bad-amount'
+Wrote settlements.csv, valid_payments.csv, error_summary.txt, audit.log

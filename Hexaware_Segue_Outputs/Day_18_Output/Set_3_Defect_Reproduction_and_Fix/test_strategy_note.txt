@@ -1,0 +1,37 @@
+Test strategy note - checkout pricing (ticket #SUP-2041)
+==========================================================
+
+Bug summary: when a coupon and a loyalty reward were combined, the
+discount was subtracted twice (Rs.700 charged instead of Rs.850 on a
+Rs.1000 order). Coupon-only and loyalty-only paths were correct, so the
+original suite - which never combined both discounts - stayed green.
+
+Manual vs automated testing for this defect:
+- Manual (reproduction): a tester following the support ticket applies
+  SAVE10 + loyalty on a Rs.1000 basket once and spots the wrong total.
+  Best for the first confirmation because the scenario is described in
+  business terms and needs no harness.
+- Automated (regression): the pytest test
+  test_coupon_plus_loyalty_charged_exactly_once locks the fixed
+  behaviour. It runs on every commit, so the bug can never silently
+  return - something manual re-testing cannot guarantee.
+- Rule of thumb used here: reproduce manually once, then automate the
+  regression permanently. Keep automated tests for deterministic rules
+  (discount math, caps, exceptions) and manual/exploratory testing for
+  usability, new coupon campaigns and edge combinations nobody scripted.
+
+Where performance testing fits:
+- The discount endpoint should get a load test before sale events
+  (e.g. 10x normal traffic): assert p95 latency for apply_discounts
+  stays within budget and the coupon registry behaves under
+  concurrent use. Functional pytest tests prove correctness for one
+  order; only a performance test proves the service holds up when
+  thousands of checkouts happen at once.
+
+Autouse fixture (why reset_coupon_registry exists):
+- pricing._applied_coupons is module-level shared mutable state.
+- Without the reset, a coupon consumed by an earlier test would still
+  be marked used, so later tests reusing it would fail with
+  CouponReuseError depending on execution order (test pollution).
+- The autouse fixture clears the registry before and after every
+  test, making each test independent of order and of the others.

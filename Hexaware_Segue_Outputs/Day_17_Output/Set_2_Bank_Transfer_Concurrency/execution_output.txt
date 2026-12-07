@@ -1,0 +1,16 @@
+--- Task 1: race condition, then Lock fix ---
+no lock: 1245 (expected 3000; lost updates = race condition)
+with Lock: 3000 (expected 3000)
+--- Task 2: GIL - threads help I/O-bound, not CPU-bound ---
+I/O-bound 16x50ms sleeps, threads: 0.21s (~0.2s: waits overlap)
+CPU-bound threads:   0.72s (GIL serialises them)
+CPU-bound processes: 0.32s (each process has its own GIL)
+Conclusion: threads suit I/O-bound work (waiting releases the GIL); CPU-bound work in CPython needs processes to scale.
+--- Tasks 3+4: transaction + OUTPUT status + rollback ---
+after Rs.1000 Asha->Ravi: [(1, 'Asha', 9000.0), (2, 'Ravi', 6000.0)]
+rollback OK (code=3: transfer failed: insufficient funds)
+after failed transfer:  [(1, 'Asha', 9000.0), (2, 'Ravi', 6000.0)]
+validation OK: amount must be positive
+--- Task 5: queue.Queue producers -> DB worker ---
+20 queued transfers: 20 ok, 0 failed; balances=[(1, 'Asha', 9800.0), (2, 'Ravi', 5200.0)]
+SET 2 DONE

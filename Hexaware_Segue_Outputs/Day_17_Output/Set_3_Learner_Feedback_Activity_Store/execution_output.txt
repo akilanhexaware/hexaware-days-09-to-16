@@ -1,0 +1,22 @@
+feedback backend: memory
+--- Task 1: FeedbackRepository CRUD (filter + projection) ---
+for_learner(1) -> [{'learner_id': 1, 'course_code': 'PY-101', 'rating': 5, 'comment': 'Clear threading module', 'at': 1796654788.128515, '_id': 1}, {'learner_id': 1, 'course_code': 'DB-201', 'rating': 4, 'comment': 'Good labs', 'at': 1796654788.1285372, '_id': 2}]
+projection(rating only) -> [{'rating': 5, '_id': 1}, {'rating': 4, '_id': 2}]
+after set_rating -> [{'learner_id': 1, 'course_code': 'PY-101', 'rating': 5, 'comment': 'Clear threading module', 'at': 1796654788.128515, '_id': 1}, {'learner_id': 1, 'course_code': 'DB-201', 'rating': 5, 'comment': 'Good labs', 'at': 1796654788.1285372, '_id': 2}]
+unique index OK (dup rejected): feedback already exists for learner+course
+validation OK (rating=9 rejected): rating must be an int in 1..5
+after remove -> [{'learner_id': 1, 'course_code': 'PY-101', 'rating': 5, 'comment': 'Clear threading module', 'at': 1796654788.128515, '_id': 1}]
+--- Task 2: combined SQL + Mongo profile ---
+{'learner': 'Meera Nair', 'courses': [('PY-101', 80), ('DB-201', 45)], 'feedback': [('PY-101', 5)]}
+--- Task 3: indexes (see mongodb_setup.js) ---
+unique (learner_id,course_code): exactly one feedback per learner+course; duplicates rejected server-side.
+TTL on activity_log.at (90d): old activity docs expire automatically; transient logs cannot grow forever.
+--- Task 4: 50 concurrent feedback loads ---
+50 concurrent loads in 0.00s, rows=50 (backend=memory; threads overlap I/O waits)
+--- Task 5: retries, redacted credentials ---
+mongodb connect attempt 1/3 failed: TimeoutError
+mongodb connect attempt 2/3 failed: TimeoutError
+mongodb connect attempt 3/3 failed: TimeoutError
+handled cleanly: mongodb unavailable at <host>:<port> (credentials redacted); last error: server selection timeout
+logged: MongoDB connect failed (boom); connection_string=<redacted>
+SET 3 DONE

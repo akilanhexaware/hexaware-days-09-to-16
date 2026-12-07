@@ -1,0 +1,42 @@
+=== Task 1: __eq__/__hash__ as dictionary keys ===
+  a == a_dup -> True; hash equal -> True
+  lookup with equal-but-distinct key: marks[a_dup] = 92
+  Course dedup: c1 == c1_dup -> True; enrol[c1_dup] = ['L101', 'L102']
+
+=== Task 5: staticmethod + classmethod ===
+  is_valid_id('L101') = True
+  is_valid_id('l101') = True
+  is_valid_id('X101') = False
+  is_valid_id('L') = False
+  is_valid_id('') = False
+  from_dict -> Learner(learner_id='L103', name='Meera')
+  from_dict missing key rejected: Missing key for Learner: 'name'
+  bad id rejected: Invalid learner id: 'BAD'
+
+=== Task 3: parse/validate attendance lines ===
+  valid=6, malformed=4
+    REJECTED: expected 4 pipe-separated fields, got 1: 'BAD LINE WITHOUT PIPES'
+    REJECTED: bad learner id 'X101' in 'X101|Ravi|2024-03-03|P'
+    REJECTED: empty learner name in 'L104||2024-03-03|P'
+    REJECTED: bad status 'X' (want P/A) in 'L106|Divya|2024-03-03|X'
+
+=== Task 2: attendance report (ljust/rjust/center/format) ===
+                 BATCH ATTENDANCE REPORT                  
+            Course: PY101 - Python Foundations            
+==========================================================
+ID      Name                 Present   Total       Pct
+----------------------------------------------------------
+L101    Asha                       2       2    100.0%
+L102    Ravi                       1       2     50.0%
+L103    Meera                      1       1    100.0%
+L105    ?                          1       1    100.0%
+==========================================================
+Pct computed as present/total*100; 85.7% style also available.
+
+=== Task 4: frozen dataclass immutability ===
+  record: AttendanceRecord(learner_id='L101', date='2024-03-01', status='P')
+  mutation blocked -> FrozenInstanceError: cannot assign to field 'status'
+
+=== Note: string immutability + dunder methods ===
+  id before=4300960944; id(upper)=4307448336; value unchanged='L101'
+  Strings are immutable: every str method returns a NEW object. __eq__/__hash__ let Learner/Course behave as value objects (dict keys, set members); __repr__ aids debugging while __str__ aids display.

@@ -1,0 +1,11 @@
+name,age,monthly_income,proposed_emi,credit_score,employment,existing_loans,expected_decision,why
+Aarav,30,80000,20000,780,salaried,1,APPROVED,all rules pass (excellent band)
+Diya,19,50000,10000,700,salaried,0,REJECTED,age below 21
+Kabir,45,0,5000,720,government,0,REJECTED,zero income edge case
+Meera,-5,60000,10000,680,salaried,0,REJECTED,negative age edge case
+Arjun,35,40000,30000,660,self-employed,1,REJECTED,EMI ratio 75% exceeds 40%
+Anaya,50,120000,30000,950,salaried,0,REJECTED,score out of range edge case
+Vikram,28,90000,25000,580,self-employed,2,APPROVED,fair band with collateral flag
+Ishita,33,70000,15000,500,salaried,0,REJECTED,poor band
+Rohan,40,100000,20000,760,unemployed,0,REJECTED,unemployed
+Sneha,29,85000,20000,790,government,5,REJECTED,existing loans exceed 3

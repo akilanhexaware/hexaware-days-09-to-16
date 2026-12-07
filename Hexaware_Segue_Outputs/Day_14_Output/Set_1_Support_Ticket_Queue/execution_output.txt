@@ -1,0 +1,91 @@
+Loaded 30 sample tickets.
+
+[Task 1] Dedupe via set: kept=18 removed=12
+  dup t#103 user='asha' summary='VPN disconnects frequently' created=2026-11-01 09:40:00
+  dup t#107 user='Kabir' summary='Payroll portal login error' created=2026-11-01 10:30:00
+  dup t#110 user='Meera' summary='Email sync failing on phone' created=2026-11-01 11:00:00
+  dup t#112 user='Asha' summary='VPN DISCONNECTS frequently ' created=2026-11-01 11:10:00
+  dup t#117 user='Divya' summary='Printer not responding' created=2026-11-01 11:30:00
+  dup t#119 user='Sana' summary='Request new monitor' created=2026-11-01 11:40:00
+  dup t#120 user='Arjun' summary='Laptop battery drains fast' created=2026-11-01 11:50:00
+  dup t#122 user='Vikram' summary='Database query timeout' created=2026-11-01 12:00:00
+  dup t#124 user='Farhan' summary='Slow build pipeline' created=2026-11-01 12:10:00
+  dup t#126 user='Rohan' summary='Need GitHub repo access' created=2026-11-01 12:20:00
+  dup t#129 user='Neha' summary='Password reset request' created=2026-11-01 12:30:00
+  dup t#130 user='Kabir' summary='Server disk usage above 90%' created=2026-11-01 12:40:00
+
+[Task 2] Sorted by priority desc, created, ticket_no (key + attrgetter):
+  P5 t#116 11-01 09:10 Kabir   [software] Server disk usage above 90%
+  P5 t#111 11-01 09:20 Vikram  [software] Database query timeout
+  P5 t#105 11-01 09:25 Kabir   [access] Payroll portal login error
+  P4 t#101 11-01 09:00 asha    [network] VPN disconnects frequently
+  P4 t#108 11-01 09:35 Rohan   [network] VPN disconnects frequently
+  P4 t#128 11-01 11:05 Vikram  [software] API rate limit too low
+  P3 t#104 11-01 09:30 Meera   [software] Email sync failing on phone
+  P3 t#114 11-01 10:10 Farhan  [software] Slow build pipeline
+  P3 t#118 11-01 10:35 Rohan   [access] Need GitHub repo access
+  P3 t#125 11-01 10:45 Ira     [access] Jira board permissions
+  P2 t#102 11-01 09:15 Arjun   [hardware] Laptop battery drains fast
+  P2 t#113 11-01 09:45 Neha    [access] Password reset request
+  P2 t#115 11-01 10:20 Ira     [network] Office wifi weak on floor 3
+  P2 t#121 11-01 10:40 Meera   [network] VPN client install help
+  P2 t#123 11-01 10:50 Neha    [access] Annual leave balance wrong
+  P1 t#106 11-01 09:50 Divya   [hardware] Printer not responding
+  P1 t#109 11-01 10:00 Sana    [hardware] Request new monitor
+  P1 t#127 11-01 10:55 Sana    [hardware] Keyboard replacement
+
+[Task 3] heapq serve order (highest priority first):
+   1. P5 t#116 Kabir   Server disk usage above 90%
+   2. P5 t#111 Vikram  Database query timeout
+   3. P5 t#105 Kabir   Payroll portal login error
+   4. P4 t#101 asha    VPN disconnects frequently
+   5. P4 t#108 Rohan   VPN disconnects frequently
+   6. P4 t#128 Vikram  API rate limit too low
+   7. P3 t#104 Meera   Email sync failing on phone
+   8. P3 t#114 Farhan  Slow build pipeline
+   9. P3 t#118 Rohan   Need GitHub repo access
+  10. P3 t#125 Ira     Jira board permissions
+  11. P2 t#102 Arjun   Laptop battery drains fast
+  12. P2 t#113 Neha    Password reset request
+  13. P2 t#115 Ira     Office wifi weak on floor 3
+  14. P2 t#121 Meera   VPN client install help
+  15. P2 t#123 Neha    Annual leave balance wrong
+  16. P1 t#106 Divya   Printer not responding
+  17. P1 t#109 Sana    Request new monitor
+  18. P1 t#127 Sana    Keyboard replacement
+
+[Task 4] Counter per category: {'network': 4, 'software': 5, 'hardware': 4, 'access': 5}
+[Task 4] defaultdict tickets per user:
+  arjun  : [102]
+  asha   : [101]
+  divya  : [106]
+  farhan : [114]
+  ira    : [115, 125]
+  kabir  : [105, 116]
+  meera  : [104, 121]
+  neha   : [113, 123]
+  rohan  : [108, 118]
+  sana   : [109, 127]
+  vikram : [111, 128]
+
+[Task 5] UnresolvedTicketIterator (__iter__/__next__):
+  open t#101 asha    VPN disconnects frequently
+  open t#116 Kabir   Server disk usage above 90%
+  open t#102 Arjun   Laptop battery drains fast
+  open t#111 Vikram  Database query timeout
+  open t#105 Kabir   Payroll portal login error
+  open t#104 Meera   Email sync failing on phone
+  open t#108 Rohan   VPN disconnects frequently
+  open t#109 Sana    Request new monitor
+  open t#114 Farhan  Slow build pipeline
+  open t#115 Ira     Office wifi weak on floor 3
+  open t#118 Rohan   Need GitHub repo access
+  open t#121 Meera   VPN client install help
+  open t#123 Neha    Annual leave balance wrong
+  open t#127 Sana    Keyboard replacement
+  open t#128 Vikram  API rate limit too low
+  -> 15 unresolved of 18 unique tickets
+  edge OK ({'priority': 9}): priority 9 out of range 1..5
+  edge OK ({'summary': '  '}): summary must be non-empty
+  edge OK ({'status': 'waiting'}): bad status 'waiting'
+  empty-iterator OK: True

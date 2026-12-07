@@ -1,0 +1,27 @@
+=== Set 3: Invoice Due-Date and Time-Zone Calculator ===
+All Set-3 assertions passed.
+--- as_of = 2026-10-14T12:00:00+00:00 ---
+INV-1001: due 2026-09-19 | overdue 25 days | amount 12000.00
+INV-1002: due 2026-10-25 | overdue 0 days | amount 8500.00
+INV-1003: due 2026-11-04 | overdue 0 days | amount 43000.00
+INV-1004: due 2026-10-10 | overdue 3 days | amount 1500.00
+INV-1005: due 2026-10-14 | overdue 0 days | amount 27500.00
+INV-1006: already paid
+--- time-zone conversions (5 boundary cases) ---
+INV-1001: UTC=2026-08-20T10:30:00+00:00 | IST=2026-08-20T16:00:00+05:30 | ET=2026-08-20T06:30:00-04:00
+INV-1002: UTC=2026-09-25T15:00:00+00:00 | IST=2026-09-25T20:30:00+05:30 | ET=2026-09-25T11:00:00-04:00
+INV-1003: UTC=2026-10-05T09:00:00+00:00 | IST=2026-10-05T14:30:00+05:30 | ET=2026-10-05T05:00:00-04:00
+INV-1004: UTC=2026-09-10T23:30:00+00:00 | IST=2026-09-11T05:00:00+05:30 | ET=2026-09-10T19:30:00-04:00
+INV-1005: UTC=2026-09-14T04:00:00+00:00 | IST=2026-09-14T09:30:00+05:30 | ET=2026-09-14T00:00:00-04:00
+--- naive vs aware ---
+naive=2026-10-14 12:00:00 (tzinfo=None); aware=2026-10-14 12:00:00+00:00 (tzinfo=UTC)
+naive - aware raises TypeError (by design): can't subtract offset-naive and offset-aware datetimes
+Rule: never do date arithmetic on naive values; attach zoneinfo first (Invoice.__post_init__ assumes UTC for naive input).
+--- next working day ---
+after 2026-10-16 (Fri) -> 2026-10-19
+after 2026-10-17 (Sat) -> 2026-10-19
+after 2026-10-19 (Mon) -> 2026-10-21
+after 2026-12-24 (Thu) -> 2026-12-28
+--- overdue ranking (days desc, amount desc) ---
+INV-1001: 25 days overdue | 12000.00
+INV-1004: 3 days overdue | 1500.00

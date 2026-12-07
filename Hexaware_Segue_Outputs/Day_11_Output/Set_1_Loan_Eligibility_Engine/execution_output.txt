@@ -1,0 +1,80 @@
+Name      Age     Income  Score Band       Decision  Product
+-------- ---- ---------- ------ ---------- --------- --------------------
+Aarav      30      80000    780 excellent  APPROVED  Home Loan Premium (8.50%)
+           - age 30 within band 21-60
+           - EMI ratio 25.00% within limit 40%
+           - credit score 780 -> band 'excellent': acceptable
+           - employment 'salaried': acceptable
+           - existing loans 1 within limit 3
+           - APPROVED: Home Loan Premium @ 8.50%
+Diya       19      50000    700 good       REJECTED  Personal Loan Plus (10.50%)
+           - age 19 outside eligible band 21-60
+           - EMI ratio 20.00% within limit 40%
+           - credit score 700 -> band 'good': acceptable
+           - employment 'salaried': acceptable
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Kabir      45          0    720 good       REJECTED  Personal Loan Plus (10.50%)
+           - age 45 within band 21-60
+           - monthly income 0.00 is zero/negative: cannot assess EMI
+           - credit score 720 -> band 'good': acceptable
+           - employment 'government': acceptable
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Meera      -5      60000    680 good       REJECTED  Personal Loan Plus (10.50%)
+           - invalid age -5: age cannot be negative
+           - EMI ratio 16.67% within limit 40%
+           - credit score 680 -> band 'good': acceptable
+           - employment 'salaried': acceptable
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Arjun      35      40000    660 good       REJECTED  Personal Loan Plus (10.50%)
+           - age 35 within band 21-60
+           - EMI ratio 75.00% exceeds limit 40%
+           - credit score 660 -> band 'good': acceptable
+           - employment 'self-employed': acceptable
+           - existing loans 1 within limit 3
+           - REJECTED: one or more rules failed
+Anaya      50     120000    950 invalid    REJECTED  No product - invalid score (--)
+           - age 50 within band 21-60
+           - EMI ratio 25.00% within limit 40%
+           - credit score 950 -> band 'invalid': rejected
+           - employment 'salaried': acceptable
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Vikram     28      90000    580 fair       APPROVED  Secured Loan Standard (13.50%)
+           - age 28 within band 21-60
+           - EMI ratio 27.78% within limit 40%
+           - credit score 580 -> band 'fair': acceptable
+           - self-employed with 'fair' band: needs collateral flag
+           - employment 'self-employed': acceptable
+           - existing loans 2 within limit 3
+           - APPROVED: Secured Loan Standard @ 13.50%
+Ishita     33      70000    500 poor       REJECTED  No product - score too low (--)
+           - age 33 within band 21-60
+           - EMI ratio 21.43% within limit 40%
+           - credit score 500 -> band 'poor': rejected
+           - employment 'salaried': acceptable
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Rohan      40     100000    760 excellent  REJECTED  Home Loan Premium (8.50%)
+           - age 40 within band 21-60
+           - EMI ratio 20.00% within limit 40%
+           - credit score 760 -> band 'excellent': acceptable
+           - employment 'unemployed': rejected
+           - existing loans 0 within limit 3
+           - REJECTED: one or more rules failed
+Sneha      29      85000    790 excellent  REJECTED  Home Loan Premium (8.50%)
+           - age 29 within band 21-60
+           - EMI ratio 23.53% within limit 40%
+           - credit score 790 -> band 'excellent': acceptable
+           - employment 'government': acceptable
+           - existing loans 5 exceed limit 3
+           - REJECTED: one or more rules failed
+
+Intake finished without hitting the daily limit (2 approvals).
+
+Edge cases handled:
+  zero income   -> income check rejects before any division; no ZeroDivisionError
+  negative age  -> explicit 'invalid age' branch (got: invalid age -5: age cannot be negative)
+  score 950     -> band 'invalid', rejected (got: invalid)

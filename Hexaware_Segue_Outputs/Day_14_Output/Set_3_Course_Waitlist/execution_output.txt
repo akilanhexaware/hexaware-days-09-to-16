@@ -1,0 +1,38 @@
+Loaded 18 registrations.
+
+[Task 2] set dedupe: unique=15 duplicates_removed=3
+
+[Task 1] heapq promotion order (seniority desc, earliest first):
+  1. Vikram  sen=6 reg=10-01 10:15 [Cloud Basics] score=79.0
+  2. Imran   sen=6 reg=10-01 11:30 [Cloud Basics] score=79.0
+  3. Asha    sen=5 reg=10-01 10:00 [Data Engineering] score=88.0
+  4. Farhan  sen=5 reg=10-01 10:05 [Data Engineering] score=88.0
+  5. Meera   sen=5 reg=10-01 10:20 [Data Engineering] score=84.0
+  6. Kabir   sen=4 reg=10-01 10:10 [ML Foundations] score=90.0
+  waitlisted: ['Sana', 'Rohan', 'Ira', 'Neha', 'Arjun', 'Tara', 'Divya', 'Zoya', 'Dev']
+
+[Task 3] final roster sorted by (course, score desc, name):
+  Cloud Basics      score= 79.0 Imran
+  Cloud Basics      score= 79.0 Vikram
+  Data Engineering  score= 88.0 Asha
+  Data Engineering  score= 88.0 Farhan
+  Data Engineering  score= 84.0 Meera
+  ML Foundations    score= 90.0 Kabir
+
+[Task 4] generator batches of 2 (lazy):
+  generator object: <generator object batched_learners at 0x1072f39e0> (nothing consumed yet)
+  batch 1: ['Imran', 'Vikram']
+  batch 2: ['Asha', 'Farhan']
+  batch 3: ['Meera', 'Kabir']
+
+[Task 5] frozenset prereqs = ['Python Basics', 'SQL Basics']
+  Imran   [Cloud Basics     ] ELIGIBLE (has=['Python Basics', 'SQL Basics'])
+  Vikram  [Cloud Basics     ] ELIGIBLE (has=['Python Basics', 'SQL Basics'])
+  Asha    [Data Engineering ] ELIGIBLE (has=['Python Basics', 'SQL Basics'])
+  Farhan  [Data Engineering ] ELIGIBLE (has=['Python Basics', 'SQL Basics'])
+  Meera   [Data Engineering ] MISSING ['SQL Basics'] (has=['Python Basics'])
+  Kabir   [ML Foundations   ] ELIGIBLE (has=['Python Basics', 'SQL Basics'])
+  edge OK (score): score 150.0 out of range 0..100
+  edge OK (batch): batch_size must be positive
+  edge OK (empty waitlist): True
+  edge OK (empty batches): True

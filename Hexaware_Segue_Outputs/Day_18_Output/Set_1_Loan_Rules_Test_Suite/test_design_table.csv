@@ -1,0 +1,26 @@
+TC-ID,Rule,Type,Input,Expected,Automated test
+TC-R1-01,R1 age minimum,Positive,age=30,pass (age OK),test_eligible_applicant_passes_all_rules
+TC-R1-02,R1 age minimum,Boundary,age=21,pass,test_age_boundary_accepts[21]
+TC-R1-03,R1 age minimum,Boundary,age=20,fail mentioning 21,test_age_below_minimum_rejected
+TC-R1-04,R1 age minimum,Edge,age=-1,ValueError,test_invalid_inputs_raise_value_error[age--1]
+TC-R2-01,R2 credit band,Boundary,score=599,reject,test_credit_band_parametrised[599-reject]
+TC-R2-02,R2 credit band,Boundary,score=600,review,test_credit_band_parametrised[600-review]
+TC-R2-03,R2 credit band,Boundary,score=699,review,test_credit_band_parametrised[699-review]
+TC-R2-04,R2 credit band,Boundary,score=700,strong,test_credit_band_parametrised[700-strong]
+TC-R2-05,R2 credit band,Edge,score=300,reject,test_credit_band_parametrised[300-reject]
+TC-R2-06,R2 credit band,Edge,score=900,strong,test_credit_band_parametrised[900-strong]
+TC-R2-07,R2 credit band,Negative,score=550,check_credit fails + ineligible,test_credit_reject_band_blocks_eligibility
+TC-R2-08,R2 credit band,Edge,score=950,ValueError,test_credit_band_out_of_range_raises
+TC-R3-01,R3 income minimum,Boundary,income=25000.00,pass,test_income_at_minimum_accepted
+TC-R3-02,R3 income minimum,Negative,income=24999.00,fail,test_income_below_minimum_rejected
+TC-R4-01,R4 debt-to-income,Boundary,debt/income=45000/100000 (0.45),pass,test_dti_at_boundary_accepted
+TC-R4-02,R4 debt-to-income,Negative,debt/income=45001/100000,fail,test_dti_above_limit_rejected
+TC-R4-03,R4 debt-to-income,Edge,income=0,ValueError zero income,test_dti_zero_income_raises
+TC-R5-01,R5 employment tenure,Boundary,months=6,pass,test_employment_tenure_boundary[6-True]
+TC-R5-02,R5 employment tenure,Boundary,months=5,fail,test_employment_tenure_boundary[5-False]
+TC-R5-03,R5 employment tenure,Edge,months=0,fail,test_employment_tenure_boundary[0-False]
+TC-R6-01,R6 loan amount,Boundary,amount=10x income (500000 on 50000),pass,test_loan_amount_exactly_10x_income_accepted
+TC-R6-02,R6 loan amount,Negative,amount=500001 on 50000 income,fail,test_loan_amount_above_10x_income_rejected
+TC-R6-03,R6 loan amount,Edge,amount=cap+1 on high income,fail (absolute cap),test_loan_amount_absolute_cap_rejected
+TC-INT-01,All rules,Positive,fully eligible applicant,eligible with no reasons,test_eligible_applicant_passes_all_rules
+TC-INT-02,All rules,Negative,age+score+income all failing,ineligible with >=3 reasons,test_multiple_failures_all_reported

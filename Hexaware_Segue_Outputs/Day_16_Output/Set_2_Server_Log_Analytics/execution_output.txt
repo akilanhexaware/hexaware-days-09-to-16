@@ -1,0 +1,42 @@
+--- error counts per hour (itertools.groupby) ---
+hour 00: 35 errors
+hour 01: 37 errors
+hour 02: 36 errors
+hour 03: 40 errors
+hour 04: 22 errors
+hour 05: 38 errors
+hour 06: 33 errors
+hour 07: 23 errors
+hour 08: 37 errors
+hour 09: 37 errors
+hour 10: 40 errors
+hour 11: 37 errors
+hour 12: 46 errors
+hour 13: 28 errors
+hour 14: 32 errors
+hour 15: 27 errors
+hour 16: 32 errors
+hour 17: 33 errors
+hour 18: 31 errors
+hour 19: 32 errors
+hour 20: 43 errors
+hour 21: 30 errors
+hour 22: 32 errors
+hour 23: 35 errors
+--- first 10 errors (itertools.islice) ---
+{'hour': '21', 'level': 'ERROR', 'service': 'orders', 'ms': 2471}
+{'hour': '22', 'level': 'ERROR', 'service': 'search', 'ms': 58}
+{'hour': '12', 'level': 'ERROR', 'service': 'search', 'ms': 1915}
+{'hour': '03', 'level': 'ERROR', 'service': 'search', 'ms': 448}
+{'hour': '02', 'level': 'ERROR', 'service': 'auth', 'ms': 1288}
+{'hour': '22', 'level': 'ERROR', 'service': 'auth', 'ms': 5}
+{'hour': '05', 'level': 'ERROR', 'service': 'auth', 'ms': 946}
+{'hour': '12', 'level': 'ERROR', 'service': 'search', 'ms': 153}
+{'hour': '17', 'level': 'ERROR', 'service': 'auth', 'ms': 612}
+{'hour': '09', 'level': 'ERROR', 'service': 'search', 'ms': 1298}
+--- errors by service (defaultdict): {'orders': 196, 'search': 233, 'auth': 186, 'payments': 201} (total 816)
+--- avg response ms per service (dict comprehension) ---
+{'orders': 1227.37, 'search': 1145.19, 'auth': 1206.46, 'payments': 1188.61}
+max response via functools.reduce: 2500, via built-in max: 2500, match=True
+100k-line timing: comprehension 0.061s vs loop 0.060s
+Wrote app.log and comparison_note.txt

@@ -1,0 +1,27 @@
+Policy premium report (runtime polymorphism: one loop, each subclass computes its own premium):
+  MotorPolicy  MOT-001    Aarav Rao      ACTIVE    premium=  32500.00
+  MotorPolicy  MOT-002    Sara Khan      ACTIVE    premium=  61500.00
+  HealthPolicy HLT-001    Meera Iyer     ACTIVE    premium=  10000.00
+  HealthPolicy HLT-002    John Dsuza     ACTIVE    premium=  43750.00
+  HealthPolicy HLT-003    Kavya Nair     LAPSED    premium=  45000.00
+  TravelPolicy TRV-001    Arjun Menon    ACTIVE    premium=   2000.00
+  TravelPolicy TRV-002    Elena Roy      DRAFT     premium=   5336.00
+  MotorPolicy  MOT-003    Vikram Shah    CANCELLED premium=  24500.00
+Total annual premium for 8 policies: 224,586.00
+
+PolicyStatus members: ['DRAFT', 'ACTIVE', 'LAPSED', 'CANCELLED']
+Validation demo (bad policy number rejected): invalid policy_number 'bad': min 5 alphanumeric chars
+Validation demo (empty reassignment rejected): policy_number must be a non-empty string
+Abstract demo (Policy() blocked): Can't instantiate abstract class Policy without an implementation for abstract method 'calculate_premium'
+
+Monthly premium collection by region:
+Region         Jan       Feb       Mar       Apr     Total
+North      120,000   135,000   128,000   142,000   525,000
+South       95,000   102,000   110,000   108,000   415,000
+East        88,000    91,000    97,000    99,000   375,000
+West       105,000    99,000   112,000   118,000   434,000
+Total      408,000   427,000   447,000   467,000 1,749,000
+
+New policy type added without touching existing classes:
+  HomePolicy   HOM-001    Ritu Malhotra  ACTIVE    premium= 126000.00
+Open/Closed Principle: Policy/Motor/Health/Travel are CLOSED for modification (no edits needed) but the hierarchy is OPEN for extension - HomePolicy subclasses Policy and plugs into the same report loop, so existing tested code keeps working unchanged.

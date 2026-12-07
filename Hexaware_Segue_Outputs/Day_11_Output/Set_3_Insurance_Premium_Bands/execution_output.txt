@@ -1,0 +1,24 @@
+Name        BMI Class            Base  xTerm  Smoker  Premium (Rs)
+Aarav     22.86 normal        5000.00    1.8      no       9000.00
+Diya      31.22 obese         7000.00    3.2      no      28000.00
+Kabir     32.87 obese        10000.00    1.8     yes      26100.00
+Meera     17.72 underweight   5000.00    1.0      no       5250.00
+Arjun     35.92 obese         7000.00    3.2     yes      32480.00
+Anaya     26.56 overweight         --     --      --    INELIGIBLE (age 65 / term 10 not insurable)
+Batch validation stopped early: fix the flagged record and re-run.
+
+Per-applicant results (lenient mode):
+  Aarav: BMI 22.86 (normal), loading 0%, smoker False, premium Rs 9000.00
+  Diya: BMI 31.22 (obese), loading 25%, smoker False, premium Rs 28000.00
+  Kabir: BMI 32.87 (obese), loading 25%, smoker True, premium Rs 26100.00
+  Meera: BMI 17.72 (underweight), loading 5%, smoker False, premium Rs 5250.00
+  Arjun: BMI 35.92 (obese), loading 25%, smoker True, premium Rs 32480.00
+  Anaya: INELIGIBLE -> age 65 / term 10 not insurable
+  Vikram: BMI 18.52 (normal), loading 0%, smoker False, premium Rs 7000.00
+  Ishita: BMI 20.96 (normal), loading 0%, smoker False, premium Rs 16000.00
+
+Type-conversion edge cases:
+  name='BadAge' age='twenty' weight='70' -> ValueError: type conversion failed: invalid literal for int() with base 10: 'twenty'
+  name='EmptyWt' age='30' weight='' -> ValueError: type conversion failed: could not convert string to float: ''
+  name='' age='30' weight='70' -> ValueError: type conversion failed: name is empty
+  interpreter notes: int('twenty') raises ValueError (invalid literal); int('')/float('') raise ValueError (empty string); missing keys raise KeyError, wrapped here as ValueError.

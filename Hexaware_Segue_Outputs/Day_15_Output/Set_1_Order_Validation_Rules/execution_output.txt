@@ -1,0 +1,15 @@
+=== Set 1: Order Validation Rules ===
+All Set-1 assertions passed.
+valid orders (3/10): ['O101', 'O107', 'O108']
+total payable (valid): 7138.0
+highest order value (valid): 3998.0
+KA-taxed=8422.84 MH-taxed=7994.56 TN-taxed=7494.9
+--- BEFORE (silent None) ---
+before_silent_none('O999') -> None
+callers must nil-check; forgetting raises AttributeError elsewhere.
+--- AFTER (guard clause + walrus) ---
+found O101 payable=2500.0
+O999 correctly reported missing via guard clause (None + walrus)
+--- AFTER (Result wrapper) ---
+ok=False error="order 'O999' not found"
+ok=True value=O108

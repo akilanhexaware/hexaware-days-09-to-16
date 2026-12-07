@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /opt/homebrew/opt/python@3.12/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/akilan/Downloads/Hexaware_Segue_Outputs/Day_18_Output/Set_1_Loan_Rules_Test_Suite
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 36 items
+
+test_loan_eligibility.py::test_credit_band_parametrised[300-reject] PASSED [  2%]
+test_loan_eligibility.py::test_credit_band_parametrised[599-reject] PASSED [  5%]
+test_loan_eligibility.py::test_credit_band_parametrised[600-review] PASSED [  8%]
+test_loan_eligibility.py::test_credit_band_parametrised[650-review] PASSED [ 11%]
+test_loan_eligibility.py::test_credit_band_parametrised[699-review] PASSED [ 13%]
+test_loan_eligibility.py::test_credit_band_parametrised[700-strong] PASSED [ 16%]
+test_loan_eligibility.py::test_credit_band_parametrised[750-strong] PASSED [ 19%]
+test_loan_eligibility.py::test_credit_band_parametrised[900-strong] PASSED [ 22%]
+test_loan_eligibility.py::test_credit_reject_band_blocks_eligibility PASSED [ 25%]
+test_loan_eligibility.py::test_eligible_applicant_passes_all_rules PASSED [ 27%]
+test_loan_eligibility.py::test_age_boundary_accepts[21] PASSED           [ 30%]
+test_loan_eligibility.py::test_age_boundary_accepts[22] PASSED           [ 33%]
+test_loan_eligibility.py::test_age_boundary_accepts[65] PASSED           [ 36%]
+test_loan_eligibility.py::test_age_below_minimum_rejected PASSED         [ 38%]
+test_loan_eligibility.py::test_income_at_minimum_accepted PASSED         [ 41%]
+test_loan_eligibility.py::test_income_below_minimum_rejected PASSED      [ 44%]
+test_loan_eligibility.py::test_dti_at_boundary_accepted PASSED           [ 47%]
+test_loan_eligibility.py::test_dti_above_limit_rejected PASSED           [ 50%]
+test_loan_eligibility.py::test_dti_zero_income_raises PASSED             [ 52%]
+test_loan_eligibility.py::test_employment_tenure_boundary[6-True] PASSED [ 55%]
+test_loan_eligibility.py::test_employment_tenure_boundary[5-False] PASSED [ 58%]
+test_loan_eligibility.py::test_employment_tenure_boundary[0-False] PASSED [ 61%]
+test_loan_eligibility.py::test_loan_amount_exactly_10x_income_accepted PASSED [ 63%]
+test_loan_eligibility.py::test_loan_amount_above_10x_income_rejected PASSED [ 66%]
+test_loan_eligibility.py::test_loan_amount_absolute_cap_rejected PASSED  [ 69%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[age--1] PASSED [ 72%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[credit_score-299] PASSED [ 75%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[credit_score-901] PASSED [ 77%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[monthly_income--500.0] PASSED [ 80%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[monthly_debt--1.0] PASSED [ 83%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[employment_months--2] PASSED [ 86%]
+test_loan_eligibility.py::test_invalid_inputs_raise_value_error[requested_amount-0] PASSED [ 88%]
+test_loan_eligibility.py::test_credit_band_out_of_range_raises PASSED    [ 91%]
+test_loan_eligibility.py::test_multiple_failures_all_reported PASSED     [ 94%]
+test_loan_eligibility.py::test_conditional_skip_demo_passes PASSED       [ 97%]
+test_loan_eligibility.py::test_co_applicant_rule_placeholder SKIPPED     [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+loan_eligibility.py      83      0   100%
+---------------------------------------------------
+TOTAL                    83      0   100%
+======================== 35 passed, 1 skipped in 0.06s =========================

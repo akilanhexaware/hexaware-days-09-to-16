@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /opt/homebrew/opt/python@3.12/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/akilan/Downloads/Hexaware_Segue_Outputs/Day_18_Output/Set_3_Defect_Reproduction_and_Fix
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 11 items
+
+test_pricing.py::test_coupon_plus_loyalty_charged_exactly_once PASSED    [  9%]
+test_pricing.py::test_coupon_only_total PASSED                           [ 18%]
+test_pricing.py::test_loyalty_only_total PASSED                          [ 27%]
+test_pricing.py::test_no_discount_total PASSED                           [ 36%]
+test_pricing.py::test_discount_exactly_at_cap_allowed PASSED             [ 45%]
+test_pricing.py::test_discount_just_above_cap_raises PASSED              [ 54%]
+test_pricing.py::test_large_coupon_above_cap_raises PASSED               [ 63%]
+test_pricing.py::test_unknown_coupon_raises PASSED                       [ 72%]
+test_pricing.py::test_negative_subtotal_raises PASSED                    [ 81%]
+test_pricing.py::test_coupon_reuse_raises PASSED                         [ 90%]
+test_pricing.py::test_registry_reset_keeps_tests_independent PASSED      [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name         Stmts   Miss  Cover   Missing
+------------------------------------------
+pricing.py      24      0   100%
+------------------------------------------
+TOTAL           24      0   100%
+============================== 11 passed in 0.04s ==============================

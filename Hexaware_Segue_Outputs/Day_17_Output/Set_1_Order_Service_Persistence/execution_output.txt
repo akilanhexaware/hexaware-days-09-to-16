@@ -1,0 +1,21 @@
+--- Task 1: OrderDAO CRUD ---
+created order 1; get_by_id -> {'order_id': 1, 'product_id': 1, 'quantity': 2, 'status': 'PLACED', 'total': 1598.0, 'created_at': '2026-12-07 14:41:24'}
+after update_status -> SHIPPED
+validation OK (qty=0 rejected): quantity must be a positive int
+validation OK (bad status rejected): bad status: 'LOST'
+list -> 1 order(s)
+after delete, get_by_id -> None
+--- Task 2: usp_PlaceOrder + rollback ---
+placed order 1 for 5x USB-C Hub
+rollback OK: need 10000, have 45
+stock after failed txn=45 (45 expected), orders=1
+--- Task 3: injection demo ---
+vulnerable query returned 2 rows (injection leaked data)
+parameterised query returned 0 rows (injection blocked)
+--- Task 4: fetchone / fetchmany / fetchall ---
+fetchone -> 1 row: (1, 12495.0, 'PLACED') (constant memory; good for single-row lookups)
+fetchmany(3) -> 1 rows (bounded memory; good for batched processing)
+fetchall -> 2 rows (whole result in memory; avoid for huge result sets)
+--- Task 5: 20 concurrent placements (ThreadPoolExecutor) ---
+placed=20 errors=0
+SET 1 DONE

@@ -1,0 +1,17 @@
+DataQualityError (row kept out, pipeline continues): line 41: missing price for O0040
+DataQualityError (row kept out, pipeline continues): line 81: missing price for O0080
+DataQualityError (row kept out, pipeline continues): line 121: missing price for O0120
+DataQualityError (row kept out, pipeline continues): line 161: missing price for O0160
+DataQualityError (row kept out, pipeline continues): line 201: missing price for O0200
+DataQualityError (row kept out, pipeline continues): line 241: missing price for O0240
+DataQualityError (row kept out, pipeline continues): line 281: missing price for O0280
+valid rows: 293, skipped: 7
+revenue per category: {'Clothing': 253407.47, 'Grocery': 276476.9, 'Electronics': 311002.76}
+top-5 customers: [('C023', 46207.9), ('C026', 41056.25), ('C010', 37637.97), ('C014', 34119.57), ('C039', 34089.39)]
+high-value orders (>=1000): 228, low-value: 65
+month-wise sales: {'2024-01': 155987.77, '2024-02': 132240.88, '2024-03': 117996.09, '2024-04': 136547.12, '2024-05': 136426.35, '2024-06': 161688.92}
+repeat customers: 40 -> ['C001', 'C002', 'C003', 'C004', 'C005', 'C006', 'C007', 'C008', 'C009', 'C010']
+average basket (statistics.mean): 2869.92
+region -> city -> order count: {'South': {'Bengaluru': 69, 'Chennai': 73}, 'North': {'Jaipur': 75, 'Delhi': 76}}
+chain-based revenue total cross-check: 840887.13
+Wrote sales.csv, results_python_vs_sql.csv, reconciliation_note.txt

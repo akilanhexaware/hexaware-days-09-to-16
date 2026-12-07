@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /opt/homebrew/opt/python@3.12/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/akilan/Downloads/Hexaware_Segue_Outputs/Day_18_Output/Set_2_Booking_Service_Mocked_DAO
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 18 items
+
+test_booking_service.py::test_success_charges_then_saves PASSED          [  5%]
+test_booking_service.py::test_payment_failure_does_not_persist PASSED    [ 11%]
+test_booking_service.py::test_database_failure_propagates_after_charge PASSED [ 16%]
+test_booking_service.py::test_seat_availability_rule[10-1-True] PASSED   [ 22%]
+test_booking_service.py::test_seat_availability_rule[10-10-True] PASSED  [ 27%]
+test_booking_service.py::test_seat_availability_rule[10-11-False] PASSED [ 33%]
+test_booking_service.py::test_seat_availability_rule[10-0-False] PASSED  [ 38%]
+test_booking_service.py::test_seat_availability_rule[10--2-False] PASSED [ 44%]
+test_booking_service.py::test_seat_availability_rule[0-1-False] PASSED   [ 50%]
+test_booking_service.py::test_no_seats_means_no_charge_and_no_save PASSED [ 55%]
+test_booking_service.py::test_booking_inside_24h_window_rejected PASSED  [ 61%]
+test_booking_service.py::test_booking_exactly_24h_before_allowed PASSED  [ 66%]
+test_booking_service.py::test_missing_customer_raises[] PASSED           [ 72%]
+test_booking_service.py::test_missing_customer_raises[None] PASSED       [ 77%]
+test_booking_service.py::test_non_positive_amount_raises[0] PASSED       [ 83%]
+test_booking_service.py::test_non_positive_amount_raises[-100.0] PASSED  [ 88%]
+test_booking_service.py::test_service_requires_collaborators PASSED      [ 94%]
+test_booking_service.py::test_real_collaborators_refuse_io PASSED        [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                 Stmts   Miss  Cover   Missing
+--------------------------------------------------
+booking_service.py      38      0   100%
+--------------------------------------------------
+TOTAL                   38      0   100%
+============================== 18 passed in 0.09s ==============================

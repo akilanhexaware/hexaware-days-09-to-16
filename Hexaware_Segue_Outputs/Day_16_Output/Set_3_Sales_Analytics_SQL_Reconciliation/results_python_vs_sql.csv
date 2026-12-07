@@ -1,0 +1,7 @@
+metric,python_result,sql_result,difference,explanation
+revenue_Electronics,311002.76,311002.76,0,identical - same SUM(qty*price) logic as SQL
+revenue_Clothing,253407.47,253407.47,0,identical
+revenue_Grocery,276476.9,276476.9,0,identical
+average_basket,2869.92,2869.92,0,identical - statistics.mean equals AVG()
+repeat_customers,40,40,0,identical - HAVING COUNT(*)>1 equivalent
+skipped_bad_rows,7,7,0,SQL would DROP rows with NULL price via WHERE price IS NOT NULL

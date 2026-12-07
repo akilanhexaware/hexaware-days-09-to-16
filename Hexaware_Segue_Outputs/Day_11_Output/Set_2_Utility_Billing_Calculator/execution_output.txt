@@ -1,0 +1,64 @@
+Sample bill: 250 units, domestic, online payment
+Item          Amount (Rs)
+------------ ------------
+Units              250.00
+Energy             600.00
+Fixed               50.00
+Subtotal           650.00
+Surcharge            0.00
+Rebate             -13.00
+TOTAL              637.00
+
+Boundary test values (domestic, no surcharge/rebate):
+   Units   Total (Rs)
+     100       200.00
+     101       202.50
+     200       450.00
+     201       454.00
+     400      1250.00
+     401      1256.00
+
+Category check (250 units each):
+  domestic   -> Rs 650.00 (energy 600.00 + fixed 50.00)
+  commercial -> Rs 750.00 (energy 600.00 + fixed 150.00)
+  industrial -> Rs 900.00 (energy 600.00 + fixed 300.00)
+  invalid category demo -> unknown consumer category: 'agricultural'
+
+Late + online combined (250 units, commercial):
+Item          Amount (Rs)
+------------ ------------
+Units              250.00
+Energy             600.00
+Fixed              150.00
+Subtotal           750.00
+Surcharge           37.50
+Rebate             -15.00
+TOTAL              772.50
+
+12-month statement (domestic):
+Month       Units   Total (Rs)
+M01         120.0       250.00
+M02          98.0       197.00
+M03         150.0       325.00
+M04         210.0       490.00
+M05         320.0       930.00
+M06         410.0      1310.00
+M07         180.0       400.00
+M08          95.0       192.50
+M09         260.0       690.00
+M10         305.0       870.00
+M11         140.0       300.00
+M12         175.0       387.50
+TOTAL                  6342.00
+
+Reading session (type 'q' to quit):
+  enter reading (or 'q'): 120
+  120.0 units -> Rs 250.00
+  enter reading (or 'q'): -5
+  rejected: invalid reading: -5.0 units cannot be negative.
+  enter reading (or 'q'): abc
+  rejected 'abc': not a number, try again.
+  enter reading (or 'q'): 250
+  250.0 units -> Rs 650.00
+  enter reading (or 'q'): q
+  session closed after 4 input(s).
